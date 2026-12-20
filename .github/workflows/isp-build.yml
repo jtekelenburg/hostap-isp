@@ -1,0 +1,23 @@
+name: Hostap ISP build
+on:
+  push:
+    branches: ['feature/network-policy', develop]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libssl-dev libnl-3-dev libnl-genl-3-dev libnl-route-3-dev
+      - name: Build ISP-enabled hostapd
+        working-directory: hostapd
+        run: |
+          cp defconfig .config
+          printf '\nCONFIG_HOSTAP_ISP=y\n' >> .config
+          make -j"$(nproc)"
+          ./hostapd -v
