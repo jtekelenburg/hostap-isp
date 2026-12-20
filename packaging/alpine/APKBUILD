@@ -1,0 +1,21 @@
+# Source archive must be supplied locally or configured for a release.
+pkgname=hostap-isp
+pkgver=0.1.0
+pkgrel=0
+pkgdesc="ISP wireless access point daemon"
+url="https://github.com/jtekelenburg/hostap-isp"
+arch="all"
+license="BSD-3-Clause"
+makedepends="linux-headers openssl-dev libnl3-dev pkgconf"
+source="$pkgname-$pkgver.tar.gz"
+build() {
+ cd "$builddir"
+ cp hostapd/defconfig hostapd/.config
+ make -C packaging
+}
+package() {
+ cd "$builddir"
+ install -Dm755 hostapd/hostapd "$pkgdir/usr/sbin/hostap-isp"
+ install -Dm755 hostapd/hostapd_cli "$pkgdir/usr/sbin/hostap-isp-cli"
+ install -Dm644 packaging/config/hostap-isp.conf "$pkgdir/etc/hostap-isp/hostap-isp.conf.example"
+}
