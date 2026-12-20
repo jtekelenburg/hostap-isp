@@ -18,6 +18,9 @@
 #include "crypto/random.h"
 #include "common/ieee802_11_defs.h"
 #include "radius/radius.h"
+#ifdef CONFIG_HOSTAP_ISP
+#include "isp/radius_policy.h"
+#endif
 #include "radius/radius_client.h"
 #include "eap_server/eap.h"
 #include "eap_common/eap_wsc_common.h"
@@ -2062,6 +2065,26 @@ ieee802_1x_receive_auth(struct radius_msg *msg, struct radius_msg *req,
 		return RADIUS_RX_UNKNOWN;
 	}
 
+#ifdef CONFIG_HOSTAP_ISP
+	/* Until provisioning is implemented, reject custom policies rather
+	 * than granting access on an unintended network. */
+	if (hdr->code == RADIUS_CODE_ACCESS_ACCEPT &&
+	    hapd->conf->isp_radius_vendor_id) {
+		struct isp_policy policy;
+		if (isp_radius_policy(msg, hapd->conf->isp_radius_vendor_id,
+				      &policy) ||
+		    isp_radius_has_vendor(msg, hapd->conf->isp_radius_vendor_id)) {
+			sm->radius_identifier = -1;
+			sm->eap_if->aaaSuccess = false;
+			sm->eap_if->aaaEapReq = false;
+			sm->eap_if->aaaFail = true;
+			sm->authFail = true;
+			wpa_printf(MSG_INFO, "ISP policy rejected: invalid or provisioning unavailable");
+			eapol_auth_step(sm);
+			return RADIUS_RX_PROCESSED;
+		}
+	}
+#endif
 	sm->radius_identifier = -1;
 	wpa_printf(MSG_DEBUG, "RADIUS packet matching with station " MACSTR,
 		   MAC2STR(sta->addr));
