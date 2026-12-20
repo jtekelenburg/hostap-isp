@@ -1,0 +1,8 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+override_dh_auto_build:
+	cp hostapd/defconfig hostapd/.config
+	$(MAKE) -C packaging
+override_dh_auto_install:
+	$(MAKE) -C packaging install DESTDIR=$(CURDIR)/debian/hostap-isp
