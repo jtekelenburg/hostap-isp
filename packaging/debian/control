@@ -1,0 +1,12 @@
+Source: hostap-isp
+Section: net
+Priority: optional
+Maintainer: HostAP ISP maintainers <maintainers@example.invalid>
+Build-Depends: debhelper-compat (= 13), pkg-config, libssl-dev, libnl-3-dev, libnl-genl-3-dev
+Standards-Version: 4.6.2
+
+Package: hostap-isp
+Architecture: linux-any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: ISP wireless access point daemon
+ Custom distribution of hostapd.
