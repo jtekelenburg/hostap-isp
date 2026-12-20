@@ -188,6 +188,11 @@ CFLAGS += -DCONFIG_NO_RADIUS
 CONFIG_NO_ACCOUNTING=y
 else
 OBJS += ../src/radius/radius.o
+ifdef CONFIG_HOSTAP_ISP
+CFLAGS += -DCONFIG_HOSTAP_ISP
+OBJS += ../src/isp/network_policy.o
+OBJS += ../src/isp/radius_policy.o
+endif
 OBJS += ../src/radius/radius_client.o
 OBJS += ../src/radius/radius_das.o
 endif
