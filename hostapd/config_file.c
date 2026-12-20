@@ -2787,6 +2787,18 @@ static int hostapd_config_fill(struct hostapd_config *conf,
 	} else if (os_strcmp(buf,
 			     "radius_require_message_authenticator") == 0) {
 		bss->radius_require_message_authenticator = atoi(pos);
+#ifdef CONFIG_HOSTAP_ISP
+	} else if (os_strcmp(buf, "isp_radius_vendor_id") == 0) {
+		char *end;
+		unsigned long v;
+		if (*pos < '0' || *pos > '9')
+			return 1;
+		errno = 0;
+		v = strtoul(pos, &end, 10);
+		if (errno || *end || !v || v > 0xffffffUL)
+			return 1;
+		bss->isp_radius_vendor_id = v;
+#endif
 	} else if (os_strcmp(buf, "radius_acct_interim_interval") == 0) {
 		bss->acct_interim_interval = atoi(pos);
 	} else if (os_strcmp(buf, "radius_request_cui") == 0) {
