@@ -77,3 +77,14 @@ int isp_radius_policy(struct radius_msg *msg, uint32_t pen, struct isp_policy *o
  *out=p;
  return 0;
 }
+
+int isp_radius_has_vendor(struct radius_msg *msg, uint32_t pen)
+{
+ u8 *data=NULL;
+ size_t len;
+ while(radius_msg_get_attr_ptr(msg,RADIUS_ATTR_VENDOR_SPECIFIC,&data,&len,data)==0) {
+   if(len<4) return -1;
+   if(read_be(data,4)==pen) return 1;
+ }
+ return 0;
+}
