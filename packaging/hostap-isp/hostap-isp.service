@@ -1,0 +1,14 @@
+[Unit]
+Description=Hostap-ISP wireless access point
+After=network.target
+
+[Service]
+Type=simple
+RuntimeDirectory=hostap-isp
+RuntimeDirectoryMode=0750
+StateDirectory=hostap-isp
+ExecStart=/usr/sbin/hostap-isp /etc/hostap-isp/hostap-isp.conf
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
