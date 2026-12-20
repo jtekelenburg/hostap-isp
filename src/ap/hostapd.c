@@ -3852,7 +3852,7 @@ int hostapd_add_iface(struct hapd_interfaces *interfaces, char *buf)
 	if (os_strncmp(buf, "bss_config=", 11) == 0) {
 		char *pos;
 		phy_name = buf + 11;
-		pos = os_strchr(phy_name, ':');
+		pos = os_strchr(buf + 11, ':');
 		if (!pos)
 			return -1;
 		*pos++ = '\0';
