@@ -1,0 +1,18 @@
+name: ISP policy tests
+on:
+  push:
+    branches: ['feature/network-policy', develop]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run policy tests
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -g src/isp/network_policy.c tests/isp/test_network_policy.c -o /tmp/isp-policy-test
+          /tmp/isp-policy-test
