@@ -1,0 +1,5 @@
+hostap-isp (0.1.0-1) unstable; urgency=medium
+
+  * Initial custom packaging.
+
+ -- HostAP ISP maintainers <maintainers@example.invalid>  Sun, 20 Dec 2026 00:00:00 +0000
