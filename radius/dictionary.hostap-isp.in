@@ -1,0 +1,21 @@
+# Replace @PEN@ with your authorized enterprise number before installing.
+VENDOR HostapISP @PEN@
+BEGIN-VENDOR HostapISP
+ATTRIBUTE Hostapd-Network-Mode 1 integer
+ATTRIBUTE Hostapd-C-VLAN 2 integer
+ATTRIBUTE Hostapd-S-VLAN 3 integer
+ATTRIBUTE Hostapd-Native-VLAN 4 integer
+ATTRIBUTE Hostapd-Trunk-VLAN 5 integer
+ATTRIBUTE Hostapd-VXLAN-VNI 6 integer
+ATTRIBUTE Hostapd-VXLAN-Remote-IP 7 ipaddr
+ATTRIBUTE Hostapd-VXLAN-Remote-IPv6 8 ipv6addr
+ATTRIBUTE Hostapd-VXLAN-Port 9 integer
+ATTRIBUTE Hostapd-Upload-BPS 10 integer64
+ATTRIBUTE Hostapd-Download-BPS 11 integer64
+ATTRIBUTE Hostapd-Quota-Bytes 12 integer64
+VALUE Hostapd-Network-Mode Access 0
+VALUE Hostapd-Network-Mode Trunk 1
+VALUE Hostapd-Network-Mode QinQ 2
+VALUE Hostapd-Network-Mode VXLAN 3
+VALUE Hostapd-Network-Mode QinQ-VXLAN 4
+END-VENDOR HostapISP
