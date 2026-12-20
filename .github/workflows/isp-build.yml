@@ -20,4 +20,15 @@ jobs:
           cp defconfig .config
           printf '\nCONFIG_HOSTAP_ISP=y\n' >> .config
           make -j"$(nproc)"
-          ./hostapd -v
+          test -x hostapd
+          test -x hostapd_cli
+          nm hostapd > /tmp/hostapd-symbols
+          grep -E '[[:space:]]isp_radius_policy
+ /tmp/hostapd-symbols
+          grep -E '[[:space:]]isp_policy_validate
+ /tmp/hostapd-symbols
+          rc=0
+          ./hostapd -v > /tmp/hostapd-version 2>&1 || rc=$?
+          cat /tmp/hostapd-version
+          test "$rc" -le 1
+          grep -E '^hostapd v[0-9]' /tmp/hostapd-version
