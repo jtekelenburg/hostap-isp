@@ -20,3 +20,7 @@ jobs:
         run: |
           cc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -g src/isp/provision.c tests/isp/test_provision.c -o /tmp/isp-provision-test
           /tmp/isp-provision-test
+      - name: Compile and run registry tests
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -g src/isp/provision.c src/isp/resource_registry.c tests/isp/test_registry.c -o /tmp/isp-registry-test
+          /tmp/isp-registry-test
