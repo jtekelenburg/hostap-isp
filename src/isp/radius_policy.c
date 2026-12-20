@@ -14,13 +14,15 @@ static uint64_t read_be(const u8 *p, size_t n)
 int isp_radius_policy(struct radius_msg *msg, uint32_t pen, struct isp_policy *out)
 {
  struct isp_policy p={0};
- int untagged=0, tagged[ISP_MAX_TAGS]={0}, i;
+ int untagged=0, tagged[ISP_MAX_TAGS]={0}, i, vlan_result;
  u8 *data=NULL;
  size_t len;
  uint32_t seen=0;
  uint16_t port=4789;
  if (!msg || !out || !pen || radius_msg_get_hdr(msg)->code != RADIUS_CODE_ACCESS_ACCEPT) return -1;
- if (radius_msg_get_vlanid(msg,&untagged,ISP_MAX_TAGS,tagged)>0) {
+ vlan_result=radius_msg_get_vlanid(msg,&untagged,ISP_MAX_TAGS,tagged);
+ if(vlan_result<0) return -1;
+ if (vlan_result>0) {
    if(untagged<0 || untagged>4094) return -1;
    p.cvid=untagged;
    for(i=0;i<ISP_MAX_TAGS && tagged[i];i++) {
