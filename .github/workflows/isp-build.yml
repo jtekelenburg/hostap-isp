@@ -23,10 +23,8 @@ jobs:
           test -x hostapd
           test -x hostapd_cli
           nm hostapd > /tmp/hostapd-symbols
-          grep -E '[[:space:]]isp_radius_policy
- /tmp/hostapd-symbols
-          grep -E '[[:space:]]isp_policy_validate
- /tmp/hostapd-symbols
+          grep -w isp_radius_policy /tmp/hostapd-symbols
+          grep -w isp_policy_validate /tmp/hostapd-symbols
           rc=0
           ./hostapd -v > /tmp/hostapd-version 2>&1 || rc=$?
           cat /tmp/hostapd-version
