@@ -316,6 +316,9 @@ struct hostapd_bss_config {
 	struct hostapd_radius_servers *radius;
 	int radius_require_message_authenticator;
 	int acct_interim_interval;
+#ifdef CONFIG_HOSTAP_ISP
+	u32 isp_radius_vendor_id;
+#endif
 	int radius_request_cui;
 	struct hostapd_radius_attr *radius_auth_req_attr;
 	struct hostapd_radius_attr *radius_acct_req_attr;
