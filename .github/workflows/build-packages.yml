@@ -1,0 +1,18 @@
+name: HostAP ISP build
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build:
+    strategy:
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libssl-dev libnl-3-dev libnl-genl-3-dev
+      - run: cp hostapd/defconfig hostapd/.config && make -C packaging
+      - run: make -C packaging install DESTDIR="$PWD/stage"
+      - run: test -x stage/usr/sbin/hostap-isp && test -x stage/usr/sbin/hostap-isp-cli && test -f stage/etc/hostap-isp/hostap-isp.conf.example
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hostap-isp-${{ matrix.runner }}
+          path: stage/
