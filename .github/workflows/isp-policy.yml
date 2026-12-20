@@ -16,3 +16,7 @@ jobs:
         run: |
           cc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -g src/isp/network_policy.c tests/isp/test_network_policy.c -o /tmp/isp-policy-test
           /tmp/isp-policy-test
+      - name: Compile and run provisioning tests
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -g src/isp/provision.c tests/isp/test_provision.c -o /tmp/isp-provision-test
+          /tmp/isp-provision-test
